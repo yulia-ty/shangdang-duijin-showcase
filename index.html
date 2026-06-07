@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>上党堆锦 - 非遗传承</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(180deg, #8B5CF6 0%, #7C3AED 50%, #6D28D9 100%);
+            min-height: 100vh;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        /* 固定导航菜单 */
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
+            padding: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-menu::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(124, 58, 237, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 0 15px;
+        }
+
+        .nav-content::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-item {
+            flex: 0 0 auto;
+            padding: 15px 18px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: white;
+            border-bottom-color: #FFD700;
+        }
+
+        /* 圆形图片展示区域 */
+        .circle-showcase {
+            position: fixed;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .circle-item {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .circle-item:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .circle-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 主体内容区域 */
+        .main-content {
+            padding-top: 50px;
+            padding-left: 90px;
+        }
+
+        /* 首页介绍区域 */
+        .hero-section {
+            background-image: url('https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/81edc1b1-d822-40fc-8387-30488111042f/248638c9362b42f1f3e1ae09f36f76bd.jpg?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1780849914&Signature=60+rDa/xtjCXyitQA2hPuLKRkMI=');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 0;
+        }
+
+        .hero-title {
+            font-size: 36px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 25px;
+            color: #FFD700;
+            position: relative;
+            z-index: 2;
+            letter-spacing: 4px;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero-text {
+            font-size: 16px;
+            line-height: 2;
+            color: #FFFFFF;
+            text-align: justify;
+            text-indent: 2em;
+            position: relative;
+            z-index: 2;
+            padding: 0 10px;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+            max-width: 800px;
+        }
+
+        /* 分区标题 */
+        .section-title {
+            background: linear-gradient(90deg, #FF6B9D 0%, #C84CF9 100%);
+            color: white;
+            padding: 18px 25px;
+            font-size: 22px;
+            font-weight: 600;
+            margin: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, #FFD700 0%, #FFA500 100%);
+        }
+
+        /* 子分区标题 */
+        .subsection-title {
+            background: linear-gradient(90deg, #8B5CF6 0%, #7C3AED 100%);
+            color: white;
+            padding: 15px 25px;
+            font-size: 20px;
+            font-weight: 600;
+            margin: 25px 0 0 0;
+            position: relative;
+        }
+
+        .subsection-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #FFD700 0%, #FFA500 100%);
+        }
+
+        /* 子分区介绍 */
+        .subsection-intro {
+            background: rgba(255, 255, 255, 0.95);
+            color: #555;
+            padding: 15px 20px;
+            font-size: 14px;
+            line-height: 1.6;
+            text-align: justify;
+            border-left: 3px solid #8B5CF6;
+        }
+
+        /* 占位符图片 */
+        .placeholder-image {
+            width: 100%;
+        }
+
+        /* 拼接图片容器 */
+        .image-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            width: 100%;
+        }
+
+        .image-grid img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* 图片网格在第一个产品卡片中 */
+        .product-card:first-child .image-grid img:first-child {
+            border-radius: 20px 0 0 0;
+        }
+
+        /* 图片网格在最后一个产品卡片中 */
+        .product-card:last-child .image-grid img:last-child {
+            border-radius: 0 0 20px 0;
+        }
+
+        /* 产品卡片单独包含图片网格时的圆角 */
+        .product-card:only-child .image-grid img:first-child {
+            border-radius: 20px 0 0 0;
+        }
+
+        .product-card:only-child .image-grid img:last-child {
+            border-radius: 0 0 20px 0;
+        }
+
+        /* 产品列表区域 */
+        .section {
+            margin: 0;
+            padding: 0;
+            scroll-margin-top: 50px;
+        }
+
+        .products-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .product-card {
+            background: white;
+            padding: 0;
+            margin: 0;
+            position: relative;
+        }
+
+        .product-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0;
+        }
+
+        .product-info {
+            padding: 20px 22px 25px;
+        }
+
+        .product-title {
+            font-size: 19px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .product-description {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #666;
+            text-align: justify;
+        }
+
+        /* 最后一个产品卡片的底部圆角 */
+        .product-card:last-child {
+            border-radius: 0 0 20px 20px;
+            overflow: hidden;
+        }
+
+        /* 第一个产品卡片的顶部圆角 */
+        .product-card:first-child {
+            border-radius: 20px 20px 0 0;
+            overflow: hidden;
+        }
+
+        /* 分区间距 */
+        .section + .section .section-title {
+            margin-top: 25px;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.9) 0%, rgba(124, 58, 237, 0.9) 100%);
+            text-align: center;
+            padding: 30px 20px 35px;
+            color: white;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .circle-showcase {
+                display: none;
+            }
+
+            .main-content {
+                padding-left: 0;
+            }
+
+            .hero-title {
+                font-size: 28px;
+                letter-spacing: 2px;
+            }
+
+            .hero-text {
+                font-size: 14px;
+            }
+
+            .section-title {
+                font-size: 19px;
+                padding: 15px 20px;
+            }
+
+            .product-title {
+                font-size: 17px;
+            }
+
+            .product-description {
+                font-size: 13px;
+            }
+
+            .nav-item {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+        }
+
+        /* 加载动画 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .circle-item {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .circle-item:nth-child(1) { animation-delay: 0.1s; }
+        .circle-item:nth-child(2) { animation-delay: 0.2s; }
+        .circle-item:nth-child(3) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <!-- 圆形图片展示 -->
+    <div class="circle-showcase">
+        <div class="circle-item" onclick="window.location.href='#heritage'">
+            <img src="https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/81edc1b1-d822-40fc-8387-30488111042f/1.jpg?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1780849914&Signature=OrXk2eFnPbL3BGwtt1J8K7CeGAY=" alt="相框摆台">
+        </div>
+        <div class="circle-item" onclick="window.location.href='#photo-frame'">
+            <img src="https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/81edc1b1-d822-40fc-8387-30488111042f/3.jpg?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1780849914&Signature=M9UO3NOguatJ+45MQB8y/UV5SRk=" alt="手工挂件">
+        </div>
+        <div class="circle-item" onclick="window.location.href='#storyline'">
+            <img src="https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/81edc1b1-d822-40fc-8387-30488111042f/红色系列扇子.jpg?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1780850266&Signature=mwixQeaVYXAl2QWpPEdO7YNXUd4=" alt="故事线系列">
+        </div>
+    </div>
+
+    <!-- 固定导航菜单 -->
+    <nav class="nav-menu">
+        <div class="nav-content">
+            <a href="#hero" class="nav-item active">首页</a>
+            <a href="#heritage" class="nav-item">相框摆台系列</a>
+            <a href="#photo-frame" class="nav-item">手工挂件系列</a>
+            <a href="#storyline" class="nav-item">故事线系列</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- 主体内容区域 -->
+        <div class="main-content">
+            <!-- 首页介绍 -->
+            <div class="hero-section" id="hero">
+                <h1 class="hero-title">上党堆锦</h1>
+                <p class="hero-text">
+                    上党堆锦，是山西省上党地区特有的一种传统手工艺，其起源于唐代，时称"堆绢"，上党堆锦以丝绸织物为主要面料，草板纸、棉花为骨架，经剪裁、贴飞边、压纸捻、絮棉花、拨硬折、捏软褶、渲染描绘等十余道工序制成。
+                </p>
+            </div>
+
+            <!-- 相框摆台系列 -->
+            <div class="section" id="heritage">
+                <div class="section-title">相框摆台系列</div>
+                <div class="products-list">
+                    <div class="product-card">
+                        <img src="https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/81edc1b1-d822-40fc-8387-30488111042f/1.jpg?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1780849914&Signature=OrXk2eFnPbL3BGwtt1J8K7CeGAY=" alt="传统舞狮头摆件" class="product-image">
+                        <div class="product-info">
+                            <h2 class="product-title">长治堆锦手工制作的4寸摆件</h2>
+                            <p class="product-description">
+                                以传统舞狮头为设计原型，结合多元媒材融合传统堆锦肌理与现代文创审美兼具镇宅纳福的吉祥寓意，是民俗文化中重要的祈福符号。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/81edc1b1-d822-40fc-8387-30488111042f/2.jpg?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1780849914&Signature=SLjO4iLj0gNUf4NwXw1N9+5VazA=" alt="田园风景摆件" class="product-image">
+                        <div class="product-info">
+                            <h2 class="product-title">长治堆锦手工制作的4寸风景摆件</h2>
+                            <p class="product-description">
+                                以夏季农村田园风景为设计原型，搭配明快、活泼的色调，融合传统堆锦肌理与现代文创审美小巧精致、质感独特，是兼具文化与实用性的相框摆台。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/81edc1b1-d822-40fc-8387-30488111042f/4.jpg?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1780849914&Signature=VHCMdfDHWU+1tUfiGaMWQM5pRug=" alt="花卉摆件" class="product-image">
+                        <div class="product-info">
+                            <h2 class="product-title">长治堆锦手工制作的4寸花卉摆件</h2>
+                            <p class="product-description">
+                                以国花牡丹为设计原型,还原牡丹雍容饱满的立体形态，融合传统堆锦肌理与现代文创审美层次细腻，色彩温润，是承载东方美学的非遗小藏品。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/81edc1b1-d822-40fc-8387-30488111042f/5.jpg?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1780849914&Signature=oU3RQFs6dbEHsND2CAKGT+LveVg=" alt="布老虎和吉祥鱼摆件" class="product-image">
+                        <div class="product-info">
+                            <h2 class="product-title">长治堆锦手工制作的4寸摆件</h2>
+                            <p class="product-description">
+                                以长治非遗布老虎和吉祥鱼为设计原型融合传统堆锦肌理与现代文创审美层次细腻，色彩鲜明，是承载太行民俗文化的匠心之作。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 手工挂件系列 -->
+            <div class="section" id="photo-frame">
+                <div class="section-title">手工挂件系列</div>
+                <div class="products-list">
+                    <div class="product-card">
+                        <img src="https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/81edc1b1-d822-40fc-8387-30488111042f/3.jpg?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1780849914&Signature=M9UO3NOguatJ+45MQB8y/UV5SRk=" alt="卡通小挂件" class="product-image">
+                        <div class="product-info">
+                            <h2 class="product-title">省级非遗长治堆锦手工制作的卡通小挂件</h2>
+                            <p class="product-description">
+                                以彩虹、小汽车等童趣形象为原型融合传统堆锦立体肌理与现代文创审色彩温润、质感细腻，既是实用的随身挂件，也是充满温度的非遗小礼物。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/81edc1b1-d822-40fc-8387-30488111042f/3b50782079d4834f706093e6b5238eb9.jpg?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1780849914&Signature=ufERAE9SQm2T0jN+0SBZugxYJMI=" alt="小太阳钥匙扣" class="product-image">
+                        <div class="product-info">
+                            <h2 class="product-title">长治堆锦手工制作的小太阳造型钥匙扣</h2>
+                            <p class="product-description">
+                                以温暖治愈的太阳为设计原型，融合传统堆锦肌理与现代文创审美小巧精致、质感独特，是兼具文化与实用性的随身挂件。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/81edc1b1-d822-40fc-8387-30488111042f/6.jpg?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1780849914&Signature=K+1SkxUs9xJgpW9+GyJjMja6dCs=" alt="十二生肖五福捧寿" class="product-image">
+                        <div class="product-info">
+                            <h2 class="product-title">长治堆锦手工制作的十二生肖系列五福捧寿</h2>
+                            <p class="product-description">
+                                以十二生肖的动物们为原型加入卡通形象进行创作。融合传统堆锦立体肌理与现代文创审美，色彩温润、质感细腻。既是代表生肖的小挂件，也是充满传统技艺的非遗小礼物。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 故事线系列 -->
+            <div class="section" id="storyline">
+                <div class="section-title">故事线系列</div>
+
+                <!-- 故事线一：红色文化 -->
+                <div class="subsection-title">故事线一：红色文化</div>
+                <div class="subsection-intro">聚焦上党战役、长治红色地标等内容，塑造革命人物、英雄群体与时代精神的图案，对应红色文创系列，用于研学、党建与文旅纪念场景。</div>
+                <div class="products-list">
+                    <div class="product-card">
+                        <img src="https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/81edc1b1-d822-40fc-8387-30488111042f/红色系列扇子.jpg?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1780850266&Signature=mwixQeaVYXAl2QWpPEdO7YNXUd4=" alt="红色系列扇子" class="product-image">
+                        <div class="product-info">
+                            <h2 class="product-title">红色系列扇子</h2>
+                            <p class="product-description">
+                                红韵染扇面，太行精神凝于方寸。这把长治堆锦团扇，将上党红色记忆与薪火信仰，轻握掌心。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/81edc1b1-d822-40fc-8387-30488111042f/红色系列书签.jpg?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1780850266&Signature=nBDlmbImL0CQ/8xMPaCqVnY8+cA=" alt="红色系列书签" class="product-image">
+                        <div class="product-info">
+                            <h2 class="product-title">红色系列书签</h2>
+                            <p class="product-description">
+                                堆锦工艺凝铸太行风骨，方寸书签复刻革命英姿，让长治红色记忆，随笔墨书香常伴身旁。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/81edc1b1-d822-40fc-8387-30488111042f/红色系列胸针.jpg?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1780850266&Signature=yc8+DbV15X4DTQCx4MvgDbzGRTg=" alt="红色系列胸针" class="product-image">
+                        <div class="product-info">
+                            <h2 class="product-title">红色系列胸针</h2>
+                            <p class="product-description">
+                                堆锦工艺复刻革命英姿，方寸间凝铸太行红韵，一枚胸针，将长治红色记忆与非遗匠心藏于衣襟。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 故事线二：神话传说 -->
+                <div class="subsection-title">故事线二：神话传说</div>
+                <div class="subsection-intro">围绕长治本土神话传说，比如精卫填海、神农尝百草、后羿射日等，提炼神话人物、瑞兽、仙境意象。</div>
+                <div class="products-list">
+                    <div class="product-card">
+                        <img src="https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/81edc1b1-d822-40fc-8387-30488111042f/神话传说系列扇子.png?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1780850266&Signature=qX27d2WWxk1M8gXH3+7RkDZECq4=" alt="神话传说系列扇子" class="product-image">
+                        <div class="product-info">
+                            <h2 class="product-title">神话传说系列扇子</h2>
+                            <p class="product-description">
+                                传说精卫生于上党发鸠山，衔太行之石，赴东海之遥。这把扇子，以堆锦之艺复刻她振翅的模样。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/81edc1b1-d822-40fc-8387-30488111042f/神话传说系列帆布包.png?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1780850266&Signature=cHvy/a17pcobxWnRfx46b7qSC9Q=" alt="神话传说系列帆布包" class="product-image">
+                        <div class="product-info">
+                            <h2 class="product-title">神话传说系列帆布包</h2>
+                            <p class="product-description">
+                                堆锦藏上古风骨，方寸映射日英姿，让上党神话记忆，伴日常步履常存。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="image-grid">
+                            <img src="https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/81edc1b1-d822-40fc-8387-30488111042f/神话传说系列手机壳1.png?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1780850266&Signature=U2zwVxab1GZw9DE/Pr9PdMkuM3Q=" alt="神话传说系列手机壳1" class="product-image">
+                            <img src="https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/81edc1b1-d822-40fc-8387-30488111042f/神话传说系列手机壳2.png?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1780850629&Signature=dvr/5l47er1R5XAh6kCnQLRC+Vs=" alt="神话传说系列手机壳2" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <h2 class="product-title">神话传说系列手机壳</h2>
+                            <p class="product-description">
+                                堆锦工艺凝铸上党风骨，方寸壳面复刻精卫英姿，让长治上古神话，随指尖温度常伴身旁。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 故事线三：民俗文化 -->
+                <div class="subsection-title">故事线三：民俗文化</div>
+                <div class="subsection-intro">串联上党梆子、八音会、庙会节庆、民间技艺等活态文化，打造民俗体验系列图案与文创，支撑线下活动、手作体验与社群运营。</div>
+                <div class="products-list">
+                    <div class="product-card">
+                        <img src="https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/81edc1b1-d822-40fc-8387-30488111042f/民俗系列扇子.png?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1780850273&Signature=3+/owGi5Gt7vEmwog1936i3WURs=" alt="民俗系列扇子" class="product-image">
+                        <div class="product-info">
+                            <h2 class="product-title">民俗系列扇子</h2>
+                            <p class="product-description">
+                                扇面藏太行清韵，墨色染山水清音。以团扇为载体，奏响八音和鸣，诉说上党雅韵。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/81edc1b1-d822-40fc-8387-30488111042f/民俗系列抱枕.png?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1780850273&Signature=HH8uF9XH2tJCdoplOR2AdGUJxKo=" alt="民俗系列抱枕" class="product-image">
+                        <div class="product-info">
+                            <h2 class="product-title">民俗系列抱枕</h2>
+                            <p class="product-description">
+                                几何解构上党梆子的铿锵，撞色演绎戏韵风情，一方抱枕，藏着长治戏曲文化的鲜活灵魂。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/81edc1b1-d822-40fc-8387-30488111042f/民俗系列文具.png?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1780850273&Signature=QqI28Aq0TYHOVZnuuXZHtWMocQ8=" alt="民俗系列文具" class="product-image">
+                        <div class="product-info">
+                            <h2 class="product-title">民俗系列文具</h2>
+                            <p class="product-description">
+                                黎侯虎跃然纸上，橙蓝撞色焕新非遗活力，一套文具，把长治民俗的祥瑞灵气带进日常书写。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- 页脚 -->
+            <div class="footer">
+                <p>© 2026 上党堆锦 · 非物质文化遗产</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 导航菜单高亮效果
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('.section, .hero-section, .subsection-title');
+
+        // 监听滚动事件
+        window.addEventListener('scroll', () => {
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href').slice(1) === current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // 点击导航项时的平滑滚动
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = item.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+
+                if (targetSection) {
+                    const offsetTop = targetSection.offsetTop - 50;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
